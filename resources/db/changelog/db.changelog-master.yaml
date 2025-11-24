@@ -1,0 +1,110 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-countries
+      author: student
+      changes:
+        - createTable:
+            tableName: countries
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: code
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: 2-create-items
+      author: student
+      changes:
+        - createTable:
+            tableName: items
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: manufacturer_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: items
+            baseColumnNames: manufacturer_id
+            referencedTableName: countries
+            referencedColumnNames: id
+            constraintName: fk_items_countries
+
+  - changeSet:
+      id: 3-insert-countries
+      author: student
+      changes:
+        - insert:
+            tableName: countries
+            columns:
+              - column:
+                  name: name
+                  value: "Kazakhstan"
+              - column:
+                  name: code
+                  value: "KZ"
+        - insert:
+            tableName: countries
+            columns:
+              - column:
+                  name: name
+                  value: "USA"
+              - column:
+                  name: code
+                  value: "US"
+
+  - changeSet:
+      id: 4-insert-items
+      author: student
+      changes:
+        - insert:
+            tableName: items
+            columns:
+              - column:
+                  name: name
+                  value: "Laptop"
+              - column:
+                  name: price
+                  valueNumeric: 300000
+              - column:
+                  name: quantity
+                  valueNumeric: 5
+              - column:
+                  name: manufacturer_id
+                  valueNumeric: 1
